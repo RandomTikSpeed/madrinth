@@ -12,8 +12,9 @@ jobs:
 
       - name: Setup Rust toolchain
         uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: x86_64-apple-darwin
+
+      - name: Add Intel compilation target
+        run: rustup target add x86_64-apple-darwin
 
       - name: Setup Node.js (v24)
         uses: actions/setup-node@v4
