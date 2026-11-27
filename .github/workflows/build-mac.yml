@@ -1,7 +1,7 @@
 name: Build Clean Modrinth App (Intel Mac)
 
 on:
-  workflow_dispatch: # Allows manual one-click trigger
+  workflow_dispatch:
 
 jobs:
   build-macos:
@@ -15,16 +15,16 @@ jobs:
         with:
           targets: x86_64-apple-darwin
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v3
-        with:
-          version: 9
-
-      - name: Setup Node.js
+      - name: Setup Node.js (v24)
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: 'pnpm'
+          node-version: 24
+
+      - name: Enable Corepack (pnpm 12)
+        run: corepack enable
+
+      - name: Setup environment config
+        run: cp packages/app-lib/.env.prod packages/app-lib/.env
 
       - name: Install dependencies
         run: pnpm install
